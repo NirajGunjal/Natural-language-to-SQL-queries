@@ -1,0 +1,4 @@
+flask
+cohere
+gunicorn
+python-dotenv

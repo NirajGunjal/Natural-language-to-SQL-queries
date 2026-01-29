@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Natural Language to SQL</title>
+</head>
+<body>
+    <h2>NL → SQL Generator</h2>
+
+    <input type="text" id="query" placeholder="Ask your SQL question" size="50">
+    <button onclick="sendQuery()">Generate SQL</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        function sendQuery() {
+            fetch("/generate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    query: document.getElementById("query").value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("output").innerText =
+                    data.sql || data.error;
+            });
+        }
+    </script>
+</body>
+</html>
